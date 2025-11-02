@@ -1,4 +1,4 @@
-package com.example.a30_days
+package com.example.lab6
 
 import org.junit.Test
 
