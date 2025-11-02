@@ -1,4 +1,4 @@
-package com.example.a30_days
+package com.example.thirty_days
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -24,9 +24,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.a30_days.data.WellnessTip
-import com.example.a30_days.data.getWellnessTips
-import com.example.a30_days.ui.theme._30daysTheme
+import com.example.thirty_days.data.WellnessTip
+import com.example.thirty_days.data.getWellnessTips
+import com.example.thirty_days.ui.theme.ThirtyDaysTheme
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -35,7 +35,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            _30daysTheme {
+            ThirtyDaysTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
@@ -100,7 +100,9 @@ fun WellnessCard(wellnessTip: WellnessTip) {
             },
         shape = RoundedCornerShape(12.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFF5F5F5))
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface // 🌸 Couleur adaptative
+        )
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
@@ -110,7 +112,7 @@ fun WellnessCard(wellnessTip: WellnessTip) {
                 text = "Day ${wellnessTip.day}",
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF6A1B9A)
+                color = MaterialTheme.colorScheme.primary // 🌸 Utilise ta couleur rose/lavande
             )
 
             Spacer(modifier = Modifier.height(4.dp))
@@ -119,7 +121,7 @@ fun WellnessCard(wellnessTip: WellnessTip) {
                 text = wellnessTip.tip,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Medium,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface // 🌸 Texte adaptatif clair/sombre
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -144,11 +146,10 @@ fun WellnessCard(wellnessTip: WellnessTip) {
                     Text(
                         text = wellnessTip.description,
                         fontSize = 14.sp,
-                        color = Color(0xFF444444)
+                        color = MaterialTheme.colorScheme.secondary // 🌸 Couleur lavande ou menthe
                     )
                 }
             }
-
         }
     }
 }

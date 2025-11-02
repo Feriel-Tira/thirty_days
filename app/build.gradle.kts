@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.a30_days"
+    namespace = "com.example.thirty_days"
     compileSdk = 36
 
     defaultConfig {
